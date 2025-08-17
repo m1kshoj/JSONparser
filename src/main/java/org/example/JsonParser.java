@@ -2,6 +2,7 @@ package org.example;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.ObjectMapper;
+
 import java.io.File;
 import java.io.IOException;
 import java.text.ParseException;
@@ -88,10 +89,6 @@ public class JsonParser {
 
             TicketsData data = mapper.readValue(inputFile, TicketsData.class);
 
-            if (!inputFile.exists()) {
-                System.out.println("Файл не найден: " + inputFile.getAbsolutePath());
-                return;
-            }
 
             List<Ticket> filtered = new ArrayList<>();
             for (Ticket t : data.tickets) {
@@ -127,7 +124,7 @@ public class JsonParser {
             double median;
             int middle = prices.size() / 2;
             if (prices.size() % 2 == 0) {
-                median = (prices.get(middle-1) + prices.get(middle)) / 2.0;
+                median = (prices.get(middle - 1) + prices.get(middle)) / 2.0;
             } else {
                 median = prices.get(middle);
             }
@@ -150,6 +147,7 @@ public class JsonParser {
             e.printStackTrace();
         }
     }
+
     private static boolean isWindows() {
         return System.getProperty("os.name").toLowerCase().contains("win");
     }
